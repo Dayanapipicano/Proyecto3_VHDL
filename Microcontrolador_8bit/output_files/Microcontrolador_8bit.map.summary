@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Fri Nov 27 16:13:22 2026
+Quartus II 64-Bit Version : 13.1.0 Build 162 10/23/2013 SJ Web Edition
+Revision Name : Microcontrolador_8bit
+Top-level Entity Name : Microcontrolador_8bit
+Family : Cyclone III
+Total logic elements : 3,813
+    Total combinational functions : 1,763
+    Dedicated logic registers : 2,107
+Total registers : 2107
+Total pins : 28
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

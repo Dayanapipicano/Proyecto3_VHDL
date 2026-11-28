@@ -1,0 +1,13 @@
+
+State Machine - |Microcontrolador_8bit|ControlUnit:U_CONTROL|current_state
+Name current_state.S_EXEC_NOP current_state.S_EXEC_JUMP current_state.S_EXEC_WAIT current_state.S_EXEC_STORE current_state.S_EXEC_LOAD current_state.S_EXEC_LDI current_state.S_EXEC_ALU current_state.S_DECODE current_state.S_FETCH current_state.S_MANUAL 
+current_state.S_MANUAL 0 0 0 0 0 0 0 0 0 0 
+current_state.S_FETCH 0 0 0 0 0 0 0 0 1 1 
+current_state.S_DECODE 0 0 0 0 0 0 0 1 0 1 
+current_state.S_EXEC_ALU 0 0 0 0 0 0 1 0 0 1 
+current_state.S_EXEC_LDI 0 0 0 0 0 1 0 0 0 1 
+current_state.S_EXEC_LOAD 0 0 0 0 1 0 0 0 0 1 
+current_state.S_EXEC_STORE 0 0 0 1 0 0 0 0 0 1 
+current_state.S_EXEC_WAIT 0 0 1 0 0 0 0 0 0 1 
+current_state.S_EXEC_JUMP 0 1 0 0 0 0 0 0 0 1 
+current_state.S_EXEC_NOP 1 0 0 0 0 0 0 0 0 1 

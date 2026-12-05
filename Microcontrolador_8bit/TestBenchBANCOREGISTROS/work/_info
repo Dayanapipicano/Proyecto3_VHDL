@@ -1,0 +1,104 @@
+m255
+K3
+13
+cModel Technology
+dC:\altera\Microproyecto2\Microproyecto2\TestBenchFSM
+Ebancoregistros
+Z0 w1796483722
+Z1 DPx4 work 10 pkg_system 0 22 Y]o1;nNNlE;bf]QF6_koF0
+Z2 DPx4 ieee 11 numeric_std 0 22 O3PF8EB`?j9=z7KT`fn941
+Z3 DPx3 std 6 textio 0 22 5>J:;AW>W0[[dW0I6EN1Q0
+Z4 DPx4 ieee 14 std_logic_1164 0 22 5=aWaoGZSMWIcH0i^f`XF1
+Z5 dC:\Users\MSI\Downloads\Proyecto3_VHDL-main\Proyecto3_VHDL-main\Microcontrolador_8bit\TestBenchBANCOREGISTROS
+Z6 8C:/Users/MSI/Downloads/Proyecto3_VHDL-main/Proyecto3_VHDL-main/Microcontrolador_8bit/TestBenchBANCOREGISTROS/BancoRegistros.vhd
+Z7 FC:/Users/MSI/Downloads/Proyecto3_VHDL-main/Proyecto3_VHDL-main/Microcontrolador_8bit/TestBenchBANCOREGISTROS/BancoRegistros.vhd
+l0
+L6
+VDAP2<LnK]Ci6ZLM@I8g_M1
+Z8 OV;C;10.1d;51
+32
+Z9 !s108 1796504691.099000
+Z10 !s90 -reportprogress|300|-work|work|-2002|-explicit|C:/Users/MSI/Downloads/Proyecto3_VHDL-main/Proyecto3_VHDL-main/Microcontrolador_8bit/TestBenchBANCOREGISTROS/BancoRegistros.vhd|
+Z11 !s107 C:/Users/MSI/Downloads/Proyecto3_VHDL-main/Proyecto3_VHDL-main/Microcontrolador_8bit/TestBenchBANCOREGISTROS/BancoRegistros.vhd|
+Z12 o-work work -2002 -explicit -O0
+Z13 tExplicit 1
+!s100 Bl6UcB01EVOJ_fAagA?nz2
+!i10b 1
+Abehave
+R1
+R2
+R3
+R4
+Z14 DEx4 work 14 bancoregistros 0 22 DAP2<LnK]Ci6ZLM@I8g_M1
+l29
+L23
+VoWRo^?K;g6M1ILmb4_YmY0
+R8
+32
+R9
+R10
+R11
+R12
+R13
+!s100 A1zk1heUMIBFH_^RgCX3e3
+!i10b 1
+Ppkg_system
+R2
+R3
+R4
+Z15 w1796483722
+R5
+8C:/Users/MSI/Downloads/Proyecto3_VHDL-main/Proyecto3_VHDL-main/Microcontrolador_8bit/TestBenchBANCOREGISTROS/pkg_system.vhd
+FC:/Users/MSI/Downloads/Proyecto3_VHDL-main/Proyecto3_VHDL-main/Microcontrolador_8bit/TestBenchBANCOREGISTROS/pkg_system.vhd
+l0
+L5
+VY]o1;nNNlE;bf]QF6_koF0
+R8
+32
+R12
+R13
+!s100 XZ<]<O20D?FHnV1^LJhRl3
+!i10b 1
+!s108 1796504684.971000
+!s90 -reportprogress|300|-work|work|-2002|-explicit|C:/Users/MSI/Downloads/Proyecto3_VHDL-main/Proyecto3_VHDL-main/Microcontrolador_8bit/TestBenchBANCOREGISTROS/pkg_system.vhd|
+!s107 C:/Users/MSI/Downloads/Proyecto3_VHDL-main/Proyecto3_VHDL-main/Microcontrolador_8bit/TestBenchBANCOREGISTROS/pkg_system.vhd|
+Etb_bancoregistros
+Z16 w1796504399
+R1
+R2
+R3
+R4
+R5
+Z17 8C:/Users/MSI/Downloads/Proyecto3_VHDL-main/Proyecto3_VHDL-main/Microcontrolador_8bit/TestBenchBANCOREGISTROS/TestBenchBANCOREGISTROS.vhd
+Z18 FC:/Users/MSI/Downloads/Proyecto3_VHDL-main/Proyecto3_VHDL-main/Microcontrolador_8bit/TestBenchBANCOREGISTROS/TestBenchBANCOREGISTROS.vhd
+l0
+L6
+Vc]n<eoLNn;9hU;k1[N[`:3
+!s100 ]CbmRC55e[^2[T7SYmPDz2
+R8
+32
+!i10b 1
+Z19 !s108 1796504695.272000
+Z20 !s90 -reportprogress|300|-work|work|-2002|-explicit|C:/Users/MSI/Downloads/Proyecto3_VHDL-main/Proyecto3_VHDL-main/Microcontrolador_8bit/TestBenchBANCOREGISTROS/TestBenchBANCOREGISTROS.vhd|
+Z21 !s107 C:/Users/MSI/Downloads/Proyecto3_VHDL-main/Proyecto3_VHDL-main/Microcontrolador_8bit/TestBenchBANCOREGISTROS/TestBenchBANCOREGISTROS.vhd|
+R12
+R13
+Asim
+R14
+R1
+R2
+R3
+R4
+DEx4 work 17 tb_bancoregistros 0 22 c]n<eoLNn;9hU;k1[N[`:3
+l22
+L9
+ViVLSIF@n[GaX=SPf8Pd1z0
+!s100 ^zEb<AYoOmB6`[>;iIBO03
+R8
+32
+!i10b 1
+R19
+R20
+R21
+R12
+R13

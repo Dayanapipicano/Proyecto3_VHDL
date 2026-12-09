@@ -1,5 +1,5 @@
 Analysis & Synthesis report for Microcontrolador_8bit
-Tue Dec 08 18:49:39 2026
+Tue Dec 08 20:58:23 2026
 Quartus II 64-Bit Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
 
 
@@ -46,7 +46,7 @@ applicable agreement for further details.
 +---------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                    ;
 +------------------------------------+--------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Tue Dec 08 18:49:39 2026      ;
+; Analysis & Synthesis Status        ; Successful - Tue Dec 08 20:58:23 2026      ;
 ; Quartus II 64-Bit Version          ; 13.1.0 Build 162 10/23/2013 SJ Web Edition ;
 ; Revision Name                      ; Microcontrolador_8bit                      ;
 ; Top-level Entity Name              ; Microcontrolador_8bit                      ;
@@ -343,7 +343,7 @@ Encoding Type:  One-Hot
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:03     ;
+; Top            ; 00:00:06     ;
 +----------------+--------------+
 
 
@@ -353,7 +353,7 @@ Encoding Type:  One-Hot
 Info: *******************************************************************
 Info: Running Quartus II 64-Bit Analysis & Synthesis
     Info: Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
-    Info: Processing started: Tue Dec 08 18:49:34 2026
+    Info: Processing started: Tue Dec 08 20:58:14 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off Microcontrolador_8bit -c Microcontrolador_8bit
 Info (11104): Parallel Compilation has detected 12 hyper-threaded processors. However, the extra hyper-threaded processors will not be used by default. Parallel Compilation will use 6 of the 6 physical processors detected instead.
 Info (12021): Found 2 design units, including 1 entities, in source file microcontrolador_8bit.vhd
@@ -486,9 +486,9 @@ Info (21057): Implemented 3843 device resources after synthesis - the final reso
     Info (21059): Implemented 23 output pins
     Info (21061): Implemented 3815 logic cells
 Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 82 warnings
-    Info: Peak virtual memory: 4714 megabytes
-    Info: Processing ended: Tue Dec 08 18:49:39 2026
-    Info: Elapsed time: 00:00:05
-    Info: Total CPU time (on all processors): 00:00:05
+    Info: Peak virtual memory: 4706 megabytes
+    Info: Processing ended: Tue Dec 08 20:58:23 2026
+    Info: Elapsed time: 00:00:09
+    Info: Total CPU time (on all processors): 00:00:08
 
 

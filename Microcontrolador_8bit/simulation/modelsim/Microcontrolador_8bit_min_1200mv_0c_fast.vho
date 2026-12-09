@@ -16,7 +16,7 @@
 -- PROGRAM "Quartus II 64-Bit"
 -- VERSION "Version 13.1.0 Build 162 10/23/2013 SJ Web Edition"
 
--- DATE "12/08/2026 18:50:08"
+-- DATE "12/08/2026 20:59:02"
 
 -- 
 -- Device: Altera EP3C16U484C6 Package UFBGA484
@@ -40,12 +40,12 @@ ENTITY 	Microcontrolador_8bit IS
 	SW_MODE : IN std_logic;
 	SW_LIGHT : IN std_logic;
 	SW_FAN : IN std_logic;
-	LED_LIGHT : BUFFER std_logic;
-	FAN_CONTROL : BUFFER std_logic;
-	debug_pc : BUFFER std_logic_vector(3 DOWNTO 0);
-	debug_ir : BUFFER std_logic_vector(7 DOWNTO 0);
-	debug_alu_res : BUFFER std_logic_vector(7 DOWNTO 0);
-	debug_zero : BUFFER std_logic
+	LED_LIGHT : OUT std_logic;
+	FAN_CONTROL : OUT std_logic;
+	debug_pc : OUT std_logic_vector(3 DOWNTO 0);
+	debug_ir : OUT std_logic_vector(7 DOWNTO 0);
+	debug_alu_res : OUT std_logic_vector(7 DOWNTO 0);
+	debug_zero : OUT std_logic
 	);
 END Microcontrolador_8bit;
 

@@ -1,5 +1,5 @@
 Flow report for Microcontrolador_8bit
-Fri Nov 27 16:13:54 2026
+Tue Dec 08 18:50:10 2026
 Quartus II 64-Bit Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
 
 
@@ -40,7 +40,7 @@ applicable agreement for further details.
 +---------------------------------------------------------------------------------+
 ; Flow Summary                                                                    ;
 +------------------------------------+--------------------------------------------+
-; Flow Status                        ; Successful - Fri Nov 27 16:13:54 2026      ;
+; Flow Status                        ; Successful - Tue Dec 08 18:50:10 2026      ;
 ; Quartus II 64-Bit Version          ; 13.1.0 Build 162 10/23/2013 SJ Web Edition ;
 ; Revision Name                      ; Microcontrolador_8bit                      ;
 ; Top-level Entity Name              ; Microcontrolador_8bit                      ;
@@ -64,7 +64,7 @@ applicable agreement for further details.
 +-------------------+-----------------------+
 ; Option            ; Setting               ;
 +-------------------+-----------------------+
-; Start date & time ; 11/27/2026 16:13:16   ;
+; Start date & time ; 12/08/2026 18:49:34   ;
 ; Main task         ; Compilation           ;
 ; Revision Name     ; Microcontrolador_8bit ;
 +-------------------+-----------------------+
@@ -75,7 +75,7 @@ applicable agreement for further details.
 +-------------------------------------+-------------------------------+---------------+-------------+----------------+
 ; Assignment Name                     ; Value                         ; Default Value ; Entity Name ; Section Id     ;
 +-------------------------------------+-------------------------------+---------------+-------------+----------------+
-; COMPILER_SIGNATURE_ID               ; 9413553218742.179581399613168 ; --            ; --          ; --             ;
+; COMPILER_SIGNATURE_ID               ; 9413553218742.179677377401084 ; --            ; --          ; --             ;
 ; EDA_OUTPUT_DATA_FORMAT              ; Vhdl                          ; --            ; --          ; eda_simulation ;
 ; EDA_SIMULATION_TOOL                 ; ModelSim-Altera (VHDL)        ; <None>        ; --          ; --             ;
 ; MAX_CORE_JUNCTION_TEMP              ; 85                            ; --            ; --          ; --             ;
@@ -102,11 +102,11 @@ applicable agreement for further details.
 ; Module Name               ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +---------------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Analysis & Synthesis      ; 00:00:05     ; 1.0                     ; 4714 MB             ; 00:00:05                           ;
-; Fitter                    ; 00:00:20     ; 2.5                     ; 5521 MB             ; 00:00:29                           ;
-; Assembler                 ; 00:00:01     ; 1.0                     ; 4600 MB             ; 00:00:01                           ;
-; TimeQuest Timing Analyzer ; 00:00:03     ; 1.0                     ; 4737 MB             ; 00:00:03                           ;
+; Fitter                    ; 00:00:20     ; 3.0                     ; 5500 MB             ; 00:00:27                           ;
+; Assembler                 ; 00:00:01     ; 1.0                     ; 4601 MB             ; 00:00:01                           ;
+; TimeQuest Timing Analyzer ; 00:00:02     ; 2.0                     ; 4721 MB             ; 00:00:03                           ;
 ; EDA Netlist Writer        ; 00:00:03     ; 1.0                     ; 4580 MB             ; 00:00:03                           ;
-; Total                     ; 00:00:32     ; --                      ; --                  ; 00:00:41                           ;
+; Total                     ; 00:00:31     ; --                      ; --                  ; 00:00:39                           ;
 +---------------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 

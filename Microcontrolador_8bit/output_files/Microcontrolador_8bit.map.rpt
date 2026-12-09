@@ -1,5 +1,5 @@
 Analysis & Synthesis report for Microcontrolador_8bit
-Fri Nov 27 16:13:22 2026
+Tue Dec 08 18:49:39 2026
 Quartus II 64-Bit Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
 
 
@@ -46,7 +46,7 @@ applicable agreement for further details.
 +---------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                    ;
 +------------------------------------+--------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Fri Nov 27 16:13:22 2026      ;
+; Analysis & Synthesis Status        ; Successful - Tue Dec 08 18:49:39 2026      ;
 ; Quartus II 64-Bit Version          ; 13.1.0 Build 162 10/23/2013 SJ Web Edition ;
 ; Revision Name                      ; Microcontrolador_8bit                      ;
 ; Top-level Entity Name              ; Microcontrolador_8bit                      ;
@@ -168,22 +168,22 @@ applicable agreement for further details.
 +----------------------------+-------------+
 
 
-+-------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Source Files Read                                                                                                                ;
-+----------------------------------+-----------------+-----------------+----------------------------------------------------------------------+---------+
-; File Name with User-Entered Path ; Used in Netlist ; File Type       ; File Name with Absolute Path                                         ; Library ;
-+----------------------------------+-----------------+-----------------+----------------------------------------------------------------------+---------+
-; Microcontrolador_8bit.vhd        ; yes             ; User VHDL File  ; D:/Quartus_proyectos/Microcontrolador_8bit/Microcontrolador_8bit.vhd ;         ;
-; pkg_system.vhd                   ; yes             ; User VHDL File  ; D:/Quartus_proyectos/Microcontrolador_8bit/pkg_system.vhd            ;         ;
-; MemoriaPrograma.vhd              ; yes             ; User VHDL File  ; D:/Quartus_proyectos/Microcontrolador_8bit/MemoriaPrograma.vhd       ;         ;
-; MemoriaDatos.vhd                 ; yes             ; User VHDL File  ; D:/Quartus_proyectos/Microcontrolador_8bit/MemoriaDatos.vhd          ;         ;
-; ProgramCounter.vhd               ; yes             ; User VHDL File  ; D:/Quartus_proyectos/Microcontrolador_8bit/ProgramCounter.vhd        ;         ;
-; Registro8Bit.vhd                 ; yes             ; User VHDL File  ; D:/Quartus_proyectos/Microcontrolador_8bit/Registro8Bit.vhd          ;         ;
-; BancoRegistros.vhd               ; yes             ; User VHDL File  ; D:/Quartus_proyectos/Microcontrolador_8bit/BancoRegistros.vhd        ;         ;
-; ALU.vhd                          ; yes             ; User VHDL File  ; D:/Quartus_proyectos/Microcontrolador_8bit/ALU.vhd                   ;         ;
-; ControlUnit.vhd                  ; yes             ; User VHDL File  ; D:/Quartus_proyectos/Microcontrolador_8bit/ControlUnit.vhd           ;         ;
-; IO_Controller.vhd                ; yes             ; User VHDL File  ; D:/Quartus_proyectos/Microcontrolador_8bit/IO_Controller.vhd         ;         ;
-+----------------------------------+-----------------+-----------------+----------------------------------------------------------------------+---------+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                          ;
++----------------------------------+-----------------+-----------------+------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type       ; File Name with Absolute Path                                                                   ; Library ;
++----------------------------------+-----------------+-----------------+------------------------------------------------------------------------------------------------+---------+
+; Microcontrolador_8bit.vhd        ; yes             ; User VHDL File  ; C:/Users/NITRO/Documents/GitHub/Proyecto3_VHDL/Microcontrolador_8bit/Microcontrolador_8bit.vhd ;         ;
+; pkg_system.vhd                   ; yes             ; User VHDL File  ; C:/Users/NITRO/Documents/GitHub/Proyecto3_VHDL/Microcontrolador_8bit/pkg_system.vhd            ;         ;
+; MemoriaPrograma.vhd              ; yes             ; User VHDL File  ; C:/Users/NITRO/Documents/GitHub/Proyecto3_VHDL/Microcontrolador_8bit/MemoriaPrograma.vhd       ;         ;
+; MemoriaDatos.vhd                 ; yes             ; User VHDL File  ; C:/Users/NITRO/Documents/GitHub/Proyecto3_VHDL/Microcontrolador_8bit/MemoriaDatos.vhd          ;         ;
+; ProgramCounter.vhd               ; yes             ; User VHDL File  ; C:/Users/NITRO/Documents/GitHub/Proyecto3_VHDL/Microcontrolador_8bit/ProgramCounter.vhd        ;         ;
+; Registro8Bit.vhd                 ; yes             ; User VHDL File  ; C:/Users/NITRO/Documents/GitHub/Proyecto3_VHDL/Microcontrolador_8bit/Registro8Bit.vhd          ;         ;
+; BancoRegistros.vhd               ; yes             ; User VHDL File  ; C:/Users/NITRO/Documents/GitHub/Proyecto3_VHDL/Microcontrolador_8bit/BancoRegistros.vhd        ;         ;
+; ALU.vhd                          ; yes             ; User VHDL File  ; C:/Users/NITRO/Documents/GitHub/Proyecto3_VHDL/Microcontrolador_8bit/ALU.vhd                   ;         ;
+; ControlUnit.vhd                  ; yes             ; User VHDL File  ; C:/Users/NITRO/Documents/GitHub/Proyecto3_VHDL/Microcontrolador_8bit/ControlUnit.vhd           ;         ;
+; IO_Controller.vhd                ; yes             ; User VHDL File  ; C:/Users/NITRO/Documents/GitHub/Proyecto3_VHDL/Microcontrolador_8bit/IO_Controller.vhd         ;         ;
++----------------------------------+-----------------+-----------------+------------------------------------------------------------------------------------------------+---------+
 
 
 +--------------------------------------------------------------+
@@ -353,7 +353,7 @@ Encoding Type:  One-Hot
 Info: *******************************************************************
 Info: Running Quartus II 64-Bit Analysis & Synthesis
     Info: Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
-    Info: Processing started: Fri Nov 27 16:13:16 2026
+    Info: Processing started: Tue Dec 08 18:49:34 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off Microcontrolador_8bit -c Microcontrolador_8bit
 Info (11104): Parallel Compilation has detected 12 hyper-threaded processors. However, the extra hyper-threaded processors will not be used by default. Parallel Compilation will use 6 of the 6 physical processors detected instead.
 Info (12021): Found 2 design units, including 1 entities, in source file microcontrolador_8bit.vhd
@@ -386,7 +386,7 @@ Info (12021): Found 2 design units, including 1 entities, in source file io_cont
     Info (12022): Found design unit 1: IO_Controller-behave
     Info (12023): Found entity 1: IO_Controller
 Info (12127): Elaborating entity "Microcontrolador_8bit" for the top level hierarchy
-Warning (10036): Verilog HDL or VHDL warning at Microcontrolador_8bit.vhd(71): object "cpu_active" assigned a value but never read
+Warning (10036): Verilog HDL or VHDL warning at Microcontrolador_8bit.vhd(77): object "cpu_active" assigned a value but never read
 Info (12128): Elaborating entity "ProgramCounter" for hierarchy "ProgramCounter:U_PC"
 Info (12128): Elaborating entity "MemoriaPrograma" for hierarchy "MemoriaPrograma:U_ROM"
 Info (12128): Elaborating entity "Registro8Bit" for hierarchy "Registro8Bit:U_IR"
@@ -487,8 +487,8 @@ Info (21057): Implemented 3843 device resources after synthesis - the final reso
     Info (21061): Implemented 3815 logic cells
 Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 82 warnings
     Info: Peak virtual memory: 4714 megabytes
-    Info: Processing ended: Fri Nov 27 16:13:22 2026
-    Info: Elapsed time: 00:00:06
-    Info: Total CPU time (on all processors): 00:00:06
+    Info: Processing ended: Tue Dec 08 18:49:39 2026
+    Info: Elapsed time: 00:00:05
+    Info: Total CPU time (on all processors): 00:00:05
 
 

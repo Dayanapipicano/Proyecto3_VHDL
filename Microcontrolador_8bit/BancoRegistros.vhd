@@ -3,6 +3,14 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use work.pkg_system.all;
 
+
+
+ --  Banco de 4 registros de 8 bits.
+-- Permite almacenar datos y leer dos registros simultáneamente.
+
+-- Basado en el código de ejemplo compartido.
+-- Se adaptaron los tipos de datos al paquete pkg_system y se
+-- modificaron los valores iniciales de los registros.
 entity BancoRegistros is
     port (
         clk       : in  std_logic;
@@ -22,24 +30,35 @@ end entity BancoRegistros;
 
 architecture behave of BancoRegistros is
 
+  -- Arreglo de 4 registros de 8 bits
+
     type reg_array_t is array (0 to 3) of data_t;
+	 
+	 -- Registros internos
 
     signal regs : reg_array_t;
 
 begin
 
+
+ -- Proceso de escritura y reinicio de los registros
     process(clk, rst_n)
     begin
 
+	 
+	 
+        -- Valores iniciales de los registros
         if rst_n = '0' then
 
-            regs(0) <= x"00";
-            regs(1) <= x"F0";
-            regs(2) <= x"00";
-            regs(3) <= x"00";
+            regs(0) <= x"00"; -- R0 inicia en cero
+            regs(1) <= x"F0"; -- R1 almacena la dirección del puerto de salida
+            regs(2) <= x"00"; -- R2 inicia en cero
+            regs(3) <= x"00"; -- R3 inicia en cero
 
         elsif rising_edge(clk) then
 
+		  
+		   -- Guardar el dato en el registro seleccionado
             if reg_we = '1' then
                 regs(to_integer(unsigned(sel_a))) <= data_in;
             end if;
@@ -48,7 +67,8 @@ begin
 
     end process;
 
-    -- Lectura combinacional de los registros
+   
+	   -- Lectura de los registros seleccionados
     reg_a_out <= regs(to_integer(unsigned(sel_a)));
     reg_b_out <= regs(to_integer(unsigned(sel_b)));
 

@@ -2,6 +2,10 @@ library ieee;
 use ieee.std_logic_1164.all;
 use work.pkg_system.all;
 
+--Controlador de entradas y salidas del microcontrolador.
+-- Permite seleccionar el modo manual o automático y controlar
+-- las salidas de iluminación y ventilación.
+
 entity IO_Controller is
     port (
         clk : in std_logic;
@@ -24,21 +28,29 @@ end entity IO_Controller;
 
 architecture behave of IO_Controller is
 
+-- Registro que almacena el valor de las salidas en modo automático
+
     signal automatic_output : data_t := (others => '0');
 
 begin
 
+
+-- Indicar el modo seleccionado
     mode_auto <= mode_switch;
 
-    -- Registro de salida para el modo automático
+    -- Actualizar las salidas cuando se escribe en la dirección reservada
     process(clk, rst_n)
     begin
 
+	 
+	  -- Reiniciar las salidas cuando rst_n está en cero
         if rst_n = '0' then
 
             automatic_output <= (others => '0');
 
         elsif rising_edge(clk) then
+		  
+		   -- Guardar el dato si la escritura corresponde al puerto de salida
 
             if io_write_enable = '1' and
                io_address = IO_OUTPUT_ADDR then
@@ -51,11 +63,11 @@ begin
 
     end process;
 
-    -- Selección del modo de iluminación
+      -- Seleccionar el control de iluminación según el modo
     light_out <= light_switch when mode_switch = '0'
                  else automatic_output(0);
 
-    -- Selección del modo de ventilación
+        -- Seleccionar el control del ventilador según el modo
     fan_out <= fan_switch when mode_switch = '0'
                else automatic_output(1);
 

@@ -3,21 +3,23 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use work.pkg_system.all;
 
+-- Este es el modulo principal donde se conectan todas las partes del microcontrolador
+
 entity Microcontrolador_8bit is
     port (
         CLOCK_50 : in std_logic;
         rst_n    : in std_logic;
 
-        -- Entradas de los switches
+         -- Switches para escoger el modo y controlar las luces y el ventilador
         SW_MODE  : in std_logic;
         SW_LIGHT : in std_logic;
         SW_FAN   : in std_logic;
 
-        -- Salidas físicas
+         -- Salidas que permiten encender las luces y el ventilador
         LED_LIGHT   : out std_logic;
         FAN_CONTROL : out std_logic;
 
-        -- Salidas de depuración
+        -- Estas salidas sirven para revisar que esta pasando dentro del microcontrolador
         debug_pc      : out rom_addr_t;
         debug_ir      : out data_t;
         debug_alu_res : out data_t;
@@ -27,19 +29,23 @@ end entity Microcontrolador_8bit;
 
 architecture structural of Microcontrolador_8bit is
 
-    -- ADDRESS PATH DE PROGRAMA
+    --ADDREDPATH
+	 -- Direcciones que se utilizan para buscar las instrucciones del programa
     signal program_address : rom_addr_t;
     signal jump_address    : rom_addr_t;
 
-    -- INSTRUCCIÓN
+   -- Aqui se guardan las instrucciones que salen de la ROM y las que se van a ejecutar
     signal rom_instruction : data_t;
     signal ir_instruction  : data_t;
 
+	 
+	 -- Se separan las partes de la instruccion para saber que operacion y registros se van a usar
     signal opcode        : opcode_t;
     signal reg_a_select  : reg_sel_t;
     signal reg_b_select  : reg_sel_t;
 
-    -- DATAPATH
+    -- Datos que salen de los registros y se utilizan para realizar las operaciones
+	 --DATAPATH
     signal reg_a_data : data_t;
     signal reg_b_data : data_t;
 
@@ -49,13 +55,13 @@ architecture structural of Microcontrolador_8bit is
 
     signal register_write_data : data_t;
 
-    -- ADDRESS PATH DE DATOS
+    -- Direccion que se utiliza para guardar o buscar datos en la RAM
     signal data_address : ram_addr_t;
 
     signal ram_read_data : data_t;
     signal ram_write_enable : std_logic;
 
-    -- SEÑALES DE CONTROL
+    -- Señales que indican cuando se debe avanzar, guardar o realizar alguna operacion
     signal pc_enable : std_logic;
     signal pc_inc    : std_logic;
     signal pc_load   : std_logic;
@@ -71,26 +77,30 @@ architecture structural of Microcontrolador_8bit is
     signal cpu_active : std_logic;
     signal mode_auto  : std_logic;
 
-    -- TEMPORIZADOR
+    -- Contador que se utiliza para medir los cinco segundos de espera
     signal wait_counter : unsigned(27 downto 0);
     signal wait_started : std_logic;
 
 begin
 
    
-    -- DECODIFICACIÓN DE LA INSTRUCCIÓN
+     -- Se obtiene de la instruccion la operacion que se debe realizar
+    -- y los registros que se van a utilizar
   
 
     opcode <= ir_instruction(7 downto 4);
 
     reg_a_select <= ir_instruction(3 downto 2);
     reg_b_select <= ir_instruction(1 downto 0);
+	 
+	 -- Se obtiene la direccion a la que debe ir el programa cuando se realiza un salto
 
     jump_address <= ir_instruction(3 downto 0);
 
 
 
-    -- 1. PROGRAM COUNTER
+    -- 1. CONTADOR DE PROGRAMA
+    -- Lleva la posicion de la instruccion que se esta leyendo del programa
  
 
     U_PC : entity work.ProgramCounter
@@ -107,7 +117,9 @@ begin
 
 
     
-    -- 2. MEMORIA DE PROGRAMA ROM
+     -- 2. MEMORIA DE PROGRAMA (ROM)
+    -- Aqui esta guardado el programa que debe seguir el microcontrolador
+    -- Entrega la instruccion que corresponde a la posicion actual
   
 
     U_ROM : entity work.MemoriaPrograma
@@ -118,8 +130,8 @@ begin
         );
 
 
-   
-    -- 3. INSTRUCTION REGISTER
+   -- 3. REGISTRO DE INSTRUCCION
+    -- Guarda la instruccion que se acaba de leer para poder trabajar con ella
   
 
     U_IR : entity work.Registro8Bit
@@ -135,6 +147,8 @@ begin
 
    
     -- 4. UNIDAD DE CONTROL
+    -- Se encarga de organizar el funcionamiento del microcontrolador
+    -- y de indicarles a los demas modulos que deben hacer
    
 
     U_CONTROL : entity work.ControlUnit
@@ -163,7 +177,9 @@ begin
 
 
   
-    -- 5. BANCO DE REGISTROS
+     -- 5. BANCO DE REGISTROS
+    -- Guarda los datos que necesita el microcontrolador para realizar las operaciones
+    -- Tambien permite consultar dos datos cuando se necesitan
   
 
     U_REGISTERS : entity work.BancoRegistros
@@ -185,7 +201,9 @@ begin
 
 
    
-    -- 6. ALU
+     -- 6. ALU
+    -- Es la parte encargada de realizar las operaciones matematicas y logicas
+    -- utilizando los datos que vienen del banco de registros
   
 
     U_ALU : entity work.ALU
@@ -199,10 +217,9 @@ begin
         );
 
 
-    -- 7. ADDRESS PATH DE DATOS Y MEMORIA RAM
-   
-
-    -- Bus de direcciones de datos independiente
+   -- 7. MEMORIA DE DATOS (RAM)
+    -- Se utiliza para guardar datos y despues poder consultarlos
+    -- La direccion se toma del segundo registro
     data_address <= reg_b_data;
 
     U_RAM : entity work.MemoriaDatos
@@ -218,6 +235,8 @@ begin
 
   
     -- 8. CONTROLADOR DE ENTRADAS Y SALIDAS
+    -- Recibe la informacion de los switches y controla las luces y el ventilador
+    -- Tambien permite saber si el microcontrolador esta en modo manual o automatico
    
 
     U_IO : entity work.IO_Controller
@@ -242,7 +261,9 @@ begin
 
 
     
-    -- 9. MULTIPLEXOR DE DATOS PARA EL BANCO DE REGISTROS
+    -- 9. SELECCION DEL DATO QUE SE VA A GUARDAR
+    -- Dependiendo de la instruccion, se escoge si se guarda un valor directo,
+    -- un dato que viene de la RAM o el resultado de la ALU
     
 
     process(select_imm, ir_instruction, alu_result, ram_read_data)
@@ -252,19 +273,27 @@ begin
     begin
 
         immediate_value := (others => '0');
+		  
+		  -- Se toma el valor que viene en los dos ultimos bits de la instruccion
 
         immediate_value(1 downto 0) :=
             ir_instruction(1 downto 0);
 
         if select_imm = '1' then
+		  
+		  -- Se escoge el valor que viene directamente en la instruccion
 
             register_write_data <= immediate_value;
 
         elsif ir_instruction(7 downto 4) = OP_LOAD then
+		  
+		  -- Se escoge el dato que se acaba de leer de la memoria RAM
 
             register_write_data <= ram_read_data;
 
         else
+		  
+		  -- Si no es ninguno de los casos anteriores, se usa el resultado de la ALU
 
             register_write_data <= alu_result;
 
@@ -272,14 +301,18 @@ begin
 
     end process;
 
-    -- 10. TEMPORIZADOR DE CINCO SEGUNDOS
+     -- 10. TEMPORIZADOR DE CINCO SEGUNDOS
+    -- Se encarga de contar el tiempo que debe durar la espera en el modo automatico
    
 
     process(CLOCK_50, rst_n)
     begin
 
         if rst_n = '0' then
+		  
+		  -- Cuando se activa el reinicio, el contador vuelve a cero
 
+		
             wait_counter <= (others => '0');
             wait_started <= '0';
             wait_done    <= '0';
@@ -287,6 +320,9 @@ begin
         elsif rising_edge(CLOCK_50) then
 
             if mode_auto = '0' then
+				
+				  
+		  -- Si se cambia al modo manual, se reinicia el temporizador
 
                 wait_counter <= (others => '0');
                 wait_started <= '0';
@@ -295,6 +331,8 @@ begin
             elsif wait_start = '1' then
 
                 if wait_started = '0' then
+					 
+					 -- Cuando comienza la espera, el contador inicia desde cero
 
                     wait_counter <= (others => '0');
                     wait_started <= '1';
@@ -303,10 +341,14 @@ begin
                 elsif wait_counter =
                     to_unsigned(WAIT_5S_CYCLES-1,
                                 wait_counter'length) then
+										  
+					 -- Avisa cuando ya se cumplieron los cinco segundos
 
                     wait_done <= '1';
 
                 else
+					 
+					   -- Mientras no se cumpla el tiempo, el contador sigue aumentando
 
                     wait_counter <= wait_counter + 1;
                     wait_done <= '0';
@@ -314,7 +356,9 @@ begin
                 end if;
 
             else
-
+                
+					 
+					 -- Si no se esta realizando una espera, el contador vuelve a cero
                 wait_counter <= (others => '0');
                 wait_started <= '0';
                 wait_done    <= '0';
@@ -327,7 +371,9 @@ begin
 
 
  
-    -- SALIDAS DE DEPURACIÓN
+  -- SALIDAS PARA REVISAR EL FUNCIONAMIENTO
+    -- Permiten observar la posicion del programa, la instruccion actual
+    -- y algunos resultados de las operaciones
     
 
     debug_pc      <= program_address;

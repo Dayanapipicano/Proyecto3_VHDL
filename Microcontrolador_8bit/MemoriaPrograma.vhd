@@ -3,6 +3,13 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use work.pkg_system.all;
 
+-- Memoria ROM de 16 posiciones por 8 bits.
+-- Basada en el código de ejemplo compartido.
+-- Se modificaron las instrucciones almacenadas para implementar
+-- el control automático de luces y ventilador.
+-- También se ajustó el ancho de la dirección a 4 bits.
+
+---- Esta memoria guarda las instrucciones que debe seguir el microcontrolador
 entity MemoriaPrograma is
     port (
         address  : in  rom_addr_t;
@@ -12,25 +19,38 @@ end entity MemoriaPrograma;
 
 architecture behave of MemoriaPrograma is
 
+
+ -- Se crea un espacio para guardar las 16 instrucciones del programa
     type rom_array_t is array (0 to ROM_DEPTH-1) of data_t;
 
+	 
+	 -- Aqui se guardan las instrucciones que se van a ejecutar
     constant ROM_CONTENT : rom_array_t := (
 
-        0 => x"13", -- LDI R0, 3: encender luces y ventilador
-        1 => x"91", -- STORE R0, [R1]: escribir en puerto de salida
-        2 => x"A0", -- WAIT: esperar 5 segundos
+		  
+		  -- Primero se encienden las luces y el ventilador
+        0 => x"13", -- Guarda el valor 3 en el registro R0
+        1 => x"91", -- Envia el valor guardado al puerto de salida
+        2 => x"A0", -- Espera cinco segundos
 
-        3 => x"10", -- LDI R0, 0: apagar ambos actuadores
-        4 => x"91", -- STORE R0, [R1]
-        5 => x"A0", -- WAIT: esperar 5 segundos
+         -- Despues se apagan las luces y el ventilador
+        3 => x"10", -- Guarda el valor 0 en el registro R0
+        4 => x"91", -- Envia el valor 0 al puerto de salida
+        5 => x"A0", -- Espera cinco segundos
 
-        6 => x"B0", -- JUMP 0: repetir programa
 
+        -- Vuelve al inicio para repetir el proceso
+        6 => x"B0", -- Regresa a la primera instruccion
+
+        -- Las posiciones que no se utilizan quedan en cero
         others => x"00"
     );
 
 begin
 
+
+     -- Busca la instruccion que corresponde a la direccion recibida
+    -- Convierte la direccion en un numero para poder consultar la memoria
     data_out <= ROM_CONTENT(to_integer(unsigned(address)));
 
 end architecture behave;

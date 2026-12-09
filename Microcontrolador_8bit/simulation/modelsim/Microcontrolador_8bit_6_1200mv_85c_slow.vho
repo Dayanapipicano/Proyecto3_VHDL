@@ -16,7 +16,7 @@
 -- PROGRAM "Quartus II 64-Bit"
 -- VERSION "Version 13.1.0 Build 162 10/23/2013 SJ Web Edition"
 
--- DATE "11/27/2026 16:13:51"
+-- DATE "12/08/2026 20:59:01"
 
 -- 
 -- Device: Altera EP3C16U484C6 Package UFBGA484
@@ -40,12 +40,12 @@ ENTITY 	Microcontrolador_8bit IS
 	SW_MODE : IN std_logic;
 	SW_LIGHT : IN std_logic;
 	SW_FAN : IN std_logic;
-	LED_LIGHT : BUFFER std_logic;
-	FAN_CONTROL : BUFFER std_logic;
-	debug_pc : BUFFER std_logic_vector(3 DOWNTO 0);
-	debug_ir : BUFFER std_logic_vector(7 DOWNTO 0);
-	debug_alu_res : BUFFER std_logic_vector(7 DOWNTO 0);
-	debug_zero : BUFFER std_logic
+	LED_LIGHT : OUT std_logic;
+	FAN_CONTROL : OUT std_logic;
+	debug_pc : OUT std_logic_vector(3 DOWNTO 0);
+	debug_ir : OUT std_logic_vector(7 DOWNTO 0);
+	debug_alu_res : OUT std_logic_vector(7 DOWNTO 0);
+	debug_zero : OUT std_logic
 	);
 END Microcontrolador_8bit;
 
@@ -4518,9 +4518,9 @@ SIGNAL \U_IO|fan_out~0_combout\ : std_logic;
 SIGNAL \U_ALU|Equal0~0_combout\ : std_logic;
 SIGNAL \U_ALU|Equal0~1_combout\ : std_logic;
 SIGNAL \U_ALU|Equal0~2_combout\ : std_logic;
-SIGNAL \U_PC|pc_reg\ : std_logic_vector(3 DOWNTO 0);
-SIGNAL \U_IO|automatic_output\ : std_logic_vector(7 DOWNTO 0);
 SIGNAL \U_IR|instruction_reg\ : std_logic_vector(7 DOWNTO 0);
+SIGNAL \U_IO|automatic_output\ : std_logic_vector(7 DOWNTO 0);
+SIGNAL \U_PC|pc_reg\ : std_logic_vector(3 DOWNTO 0);
 SIGNAL wait_counter : std_logic_vector(27 DOWNTO 0);
 SIGNAL \ALT_INV_SW_MODE~input_o\ : std_logic;
 SIGNAL \ALT_INV_wait_done~9_combout\ : std_logic;

@@ -4,9 +4,10 @@ use ieee.numeric_std.all;
 use work.pkg_system.all;
 
 --3
--- Contador de 4 bits para direccionar las instrucciones de la ROM.
--- Basado en el código de ejemplo compartido. Se redujo el ancho de 8 a 4 bits para trabajar con las 16 posiciones de nuestra memoria ROM.
--- Se agregó la señal pc_enable y se adaptaron los tipos de datos al paquete pkg_system.
+---- Este contador nos sirve para saber en qué instrucción vamos de las que guardamos en la memoria.
+
+-- Cogimos el código de ejemplo y le hicimos unos cambios para que nos sirviera con las 16 posiciones de nuestra ROM.
+-- También agregamos una señal que necesitábamos para manejar el contador.
 entity ProgramCounter is
     port (
         clk       : in  std_logic;
@@ -23,34 +24,34 @@ end entity ProgramCounter;
 
 architecture behave of ProgramCounter is
 
- -- Registro que almacena la dirección actual
+ -- En esta parte se hace registro que almacena la dirección actual
     signal pc_reg : unsigned(3 downto 0);
 
 begin
 
 
--- Proceso de actualización del contador
+-- Aqui hacemos el hroceso de actualización del contador
     process(clk, rst_n)
     begin
 
 	 
-	    -- Reiniciar el contador cuando rst_n está en cero
+	    -- Reiniciamos el contador cuando rst_n está en cero
         if rst_n = '0' then
             pc_reg <= (others => '0');
 
         elsif rising_edge(clk) then
 		  
-		    -- Habilitar el funcionamiento del contador
+		    -- Aqui se Habilita el funcionamiento del contador
 
             if pc_enable = '1' then
 				
-				 -- Cargar la dirección de destino para un salto
+				 -- Cargamos la dirección de destino para un salto
 
                 if pc_load = '1' then
                     pc_reg <= unsigned(jump_addr);
 
 						  
-					  -- Incrementar el contador en una posición
+					  -- Aqui lo que hacemos es incrementar el contador en una posición
                 elsif pc_inc = '1' then
                     pc_reg <= pc_reg + 1;
 
@@ -62,7 +63,7 @@ begin
 
     end process;
 	 
-	   -- Enviar la dirección actual a la ROM
+	   -- Enviamos la dirección actual a la ROM
 
     pc_out <= std_logic_vector(pc_reg);
 

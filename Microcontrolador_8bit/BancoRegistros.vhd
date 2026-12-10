@@ -4,10 +4,9 @@ use ieee.numeric_std.all;
 use work.pkg_system.all;
 
 
---7
- --Creamos un banco de cuatro registros de 8 bits para guardar datos. Desde aquí podemos leer dos registros al mismo tiempo cuando los necesitamos.
+-- Creamos cuatro registros para guardar los datos que usamos y poder consultar dos de ellos al mismo tiempo.
 
--- Basado en el código de ejemplo compartido, se adaptaron los tipos de datos al paquete pkg_system y se modificaron los valores iniciales de los registros.
+-- Tomamos el código de ejemplo y lo adaptamos a lo que necesitábamos para nuestro proyecto.
 entity BancoRegistros is
     port (
         clk       : in  std_logic;
@@ -27,24 +26,24 @@ end entity BancoRegistros;
 
 architecture behave of BancoRegistros is
 
-  -- Arreglo de 4 registros de 8 bits
+  -- Esta parte es el arreglo de 4 registros de 8 bits
 
     type reg_array_t is array (0 to 3) of data_t;
 	 
-	 -- Registros internos
+	 -- Estos serian los registros internos
 
     signal regs : reg_array_t;
 
 begin
 
 
- -- Proceso de escritura y reinicio de los registros
+ -- En esta parte se hace el proceso de escritura y reinicio de los registros
     process(clk, rst_n)
     begin
 
 	 
 	 
-        -- Valores iniciales de los registros
+        --Tomamos estos valores iniciales de los registros
         if rst_n = '0' then
 		  
 		      --bit 0 luz
@@ -58,7 +57,7 @@ begin
         elsif rising_edge(clk) then
 
 		  
-		   -- Guardar el dato en el registro seleccionado
+		   -- Guardamos el dato en el registro seleccionado
             if reg_we = '1' then
                 regs(to_integer(unsigned(sel_a))) <= data_in;
             end if;
@@ -68,7 +67,7 @@ begin
     end process;
 
    
-	   -- Lectura de los registros seleccionados
+	   -- Esta seria la lectura de los registros seleccionados
     reg_a_out <= regs(to_integer(unsigned(sel_a)));
     reg_b_out <= regs(to_integer(unsigned(sel_b)));
 

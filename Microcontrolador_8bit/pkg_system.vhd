@@ -6,18 +6,18 @@ use ieee.numeric_std.all;
 -- En este paquete se guardan los valores y nombres que utilizan los demas archivos
 package pkg_system is
 
-    -- Define que los datos que vamos a manejar tienen 8 bits
+    -- Aqui lo que hacemos es definir que los datos que vamos a manejar tienen 8 bits
     constant DATA_WIDTH : positive := 8;
 
-    -- Define el tamaño de la memoria donde esta guardado el programa, tiene 16 espacios para guardar instrucciones
+    -- Aqui colocamos el tamaño de la memoria donde esta guardado el programa, tiene 16 espacios para guardar instrucciones
     constant ROM_ADDR_WIDTH : positive := 4;
     constant ROM_DEPTH      : positive := 16;
 
-    -- Define el tamaño de la memoria donde se guardan los datos, tiene 256 espacios disponibles
+    -- En esta parte ponemos tamaño de la memoria donde se guardan los datos, tiene 256 espacios disponibles
     constant RAM_ADDR_WIDTH : positive := 8;
     constant RAM_DEPTH      : positive := 256;
 
-    -- Aqui se definen los tamaños de los datos que se utilizan en el microcontrolador
+    -- Aqui se indica los tamaños de los datos que se utilizan en el microcontrolador
     subtype data_t is std_logic_vector(7 downto 0);
     subtype rom_addr_t is std_logic_vector(3 downto 0);
     subtype ram_addr_t is std_logic_vector(7 downto 0);
@@ -25,7 +25,7 @@ package pkg_system is
     subtype reg_sel_t is std_logic_vector(1 downto 0);
 
   
-	  -- Estos son los codigos que identifican cada instruccion del programa, Cada codigo indica que operacion debe realizar el microcontrolador
+	  -- Estos serian los codigos que nos dejan identificar cada instruccion del programa, Cada codigo indica que operacion debe realizar el microcontrolador
 	  
     constant OP_NOP   : opcode_t := "0000"; -- No realiza ninguna operacion
     constant OP_LDI   : opcode_t := "0001"; -- Guarda un valor directamente en un registro
@@ -40,7 +40,7 @@ package pkg_system is
     constant OP_WAIT  : opcode_t := "1010";  -- Hace que el programa espere un tiempo
     constant OP_JUMP  : opcode_t := "1011";  -- Hace que el programa vuelva a otra instruccion
 
-     -- Esta es la direccion que se utiliza para controlar las salidas del microcontrolador
+     -- Esta seria la direccion que se utiliza para controlar las salidas del microcontrolador
     constant IO_OUTPUT_ADDR : ram_addr_t := x"F0";
 
     

@@ -3,9 +3,7 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use work.pkg_system.all;
 
---9
---Memoria RAM de 256 posiciones por 8 bits.
--- Basada en el código de ejemplo compartido. Se amplió la memoria de 16 a 256 posiciones y se adaptaron los tipos de datos y señales al paquete pkg_system.
+--9-- Esta memoria RAM nos sirve para guardar los datos que vamos usando. Tomamos el código de ejemplo y lo cambiamos para que pudiera guardar 256 datos en vez de 16, como lo necesitábamos.
 entity MemoriaDatos is
     port (
         clk      : in  std_logic;
@@ -19,11 +17,11 @@ end entity MemoriaDatos;
 architecture behave of MemoriaDatos is
 
 
-      -- Arreglo de 256 posiciones de 8 bits
+      -- En esta parte creamos el arreglo de 256 posiciones de 8 bits
     type ram_array_t is array (0 to RAM_DEPTH-1) of data_t;
 
 	 
-	  -- Contenido inicial de la memoria en cero
+	  -- Esto tiene el contenido inicial de la memoria en cero
     signal ram_content : ram_array_t :=
         (others => (others => '0'));
 
@@ -35,7 +33,7 @@ begin
     begin
         if rising_edge(clk) then
 
-		      -- Guardar el dato cuando se habilita la escritura
+		      -- Guardamos el dato cuando se habilita la escritura
             if ram_we = '1' then
                 ram_content(to_integer(unsigned(address))) <= data_in;
             end if;
@@ -43,7 +41,7 @@ begin
         end if;
     end process;
 
-     -- Entregar el dato almacenado en la dirección seleccionada
+     -- Entregamos el dato almacenado en la dirección seleccionada
     data_out <= ram_content(to_integer(unsigned(address)));
 
 end architecture behave;

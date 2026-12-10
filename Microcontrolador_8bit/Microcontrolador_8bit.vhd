@@ -2,20 +2,18 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use work.pkg_system.all;
-
--- En este módulo reunimos y conectamos todos los componentes que fuimos creando para el microcontrolador.
-
+-- Aquí juntamos todas las partes que fuimos haciendo para que el microcontrolador pudiera funcionar.
 entity Microcontrolador_8bit is
     port (
         CLOCK_50 : in std_logic;
         rst_n    : in std_logic;
 
-         -- Switches para escoger el modo y controlar las luces y el ventilador
+         -- Estos serian los switches para escoger el modo y controlar las luces y el ventilador
         SW_MODE  : in std_logic;
         SW_LIGHT : in std_logic;
         SW_FAN   : in std_logic;
 
-         -- Salidas que permiten encender las luces y el ventilador
+         -- Aqui ponemos las salidas que permiten encender las luces y el ventilador
         LED_LIGHT   : out std_logic;
         FAN_CONTROL : out std_logic;
 
@@ -34,17 +32,17 @@ architecture structural of Microcontrolador_8bit is
     signal program_address : rom_addr_t;
     signal jump_address    : rom_addr_t;
 
-   -- Aqui se guardan las instrucciones que salen de la ROM y las que se van a ejecutar
+   -- Aqui se guardarian las instrucciones que salen de la ROM y las que se van a ejecutar
     signal rom_instruction : data_t;
     signal ir_instruction  : data_t;
 
 	 
-	 -- Se separan las partes de la instruccion para saber que operacion y registros se van a usar
+	 -- Se separarian las partes de la instruccion para saber que operacion y registros se van a usar
     signal opcode        : opcode_t;
     signal reg_a_select  : reg_sel_t;
     signal reg_b_select  : reg_sel_t;
 
-    -- Datos que salen de los registros y se utilizan para realizar las operaciones
+    -- Estos serian los datos que salen de los registros y se utilizan para realizar las operaciones
 	 --DATAPATH
     signal reg_a_data : data_t;
     signal reg_b_data : data_t;
@@ -55,13 +53,13 @@ architecture structural of Microcontrolador_8bit is
 
     signal register_write_data : data_t;
 
-    -- Direccion que se utiliza para guardar o buscar datos en la RAM
+    -- Aqui ponemos las direccion que se utiliza para guardar o buscar datos en la RAM
     signal data_address : ram_addr_t;
 
     signal ram_read_data : data_t;
     signal ram_write_enable : std_logic;
 
-    -- Señales que indican cuando se debe avanzar, guardar o realizar alguna operacion
+    -- Estas serian las Señales que indican cuando se debe avanzar, guardar o realizar alguna operacion
     signal pc_enable : std_logic;
     signal pc_inc    : std_logic;
     signal pc_load   : std_logic;
@@ -77,7 +75,7 @@ architecture structural of Microcontrolador_8bit is
     signal cpu_active : std_logic;
     signal mode_auto  : std_logic;
 
-    -- Contador que se utiliza para medir los cinco segundos de espera
+    -- Este seria el contador que se utiliza para medir los cinco segundos de espera
     signal wait_counter : unsigned(27 downto 0);
     signal wait_started : std_logic;
 
@@ -92,13 +90,13 @@ begin
     reg_a_select <= ir_instruction(3 downto 2);
     reg_b_select <= ir_instruction(1 downto 0);
 	 
-	 -- Se obtiene la direccion a la que debe ir el programa cuando se realiza un salto
+	 -- Aqui lo que permite hacer es obtiener la direccion a la que debe ir el programa cuando se realiza un salto
 
     jump_address <= ir_instruction(3 downto 0);
 
 
 
-    -- CONTADOR DE PROGRAMA: Con este contador llevamos el control de la posición de la instrucción que se va leyendo de la memoria del programa.
+    -- CONTADOR DE PROGRAMA: Con este contador llevariamos el control de la posición de la instrucción que se va leyendo de la memoria del programa.
  
 
     U_PC : entity work.ProgramCounter
@@ -115,7 +113,7 @@ begin
 
 
     
-     -- MEMORIA DE PROGRAMA: Aqui esta guardado el programa que debe seguir el microcontrolador, Entrega la instruccion que corresponde a la posicion actual
+     -- MEMORIA DE PROGRAMA: Aqui estaria guardado el programa que debe seguir el microcontrolador, Entrega la instruccion que corresponde a la posicion actual
   
 
     U_ROM : entity work.MemoriaPrograma
@@ -126,7 +124,7 @@ begin
         );
 
 
-   -- REGISTRO DE INSTRUCCION: Guarda la instruccion que se acaba de leer para poder trabajar con ella
+   -- REGISTRO DE INSTRUCCION: Este Guardaria la instruccion que se acaba de leer para poder trabajar con ella
   
 
     U_IR : entity work.Registro8Bit
@@ -141,7 +139,7 @@ begin
 
 
    
-    -- UNIDAD DE CONTROL: Se encarga de organizar el funcionamiento del microcontrolador y de indicarles a los demas modulos que deben hacer
+    -- UNIDAD DE CONTROL: Se encargaria de organizar el funcionamiento del microcontrolador y de indicarles a los demas modulos que deben hacer
    
 
     U_CONTROL : entity work.ControlUnit
@@ -170,7 +168,7 @@ begin
 
 
   
-     --BANCO DE REGISTROS: Guarda los datos que necesita el microcontrolador para realizar las operaciones y tambien permite consultar los datos cuando se necesitan
+     --BANCO DE REGISTROS: Esta parte Guardaria los datos que necesita el microcontrolador para realizar las operaciones y tambien permite consultar los datos cuando se necesitan
   
 
     U_REGISTERS : entity work.BancoRegistros
@@ -192,7 +190,7 @@ begin
 
 
    
-     --  ALU: Es la parte encargada de realizar las operaciones matematicas y logicas, utilizando los datos que vienen del banco de registros
+     --  ALU: Esta seria la parte encargada de realizar las operaciones matematicas y logicas, utilizando los datos que vienen del banco de registros
   
 
     U_ALU : entity work.ALU
@@ -206,7 +204,7 @@ begin
         );
 
 
-   -- MEMORIA DE DATOS: Se utiliza para guardar datos y despues poder consultarlos y La direccion se toma del segundo registro
+   -- MEMORIA DE DATOS: Se utilizaria  para guardar datos y despues poder consultarlos y La direccion se toma del segundo registro
 	
     data_address <= reg_b_data;
 
@@ -222,8 +220,8 @@ begin
 
 
   
-    --CONTROLADOR DE ENTRADAS Y SALIDAS: En este módulo recibimos el estado de los switches y controlamos, las luces y el ventilador, según el modo de funcionamiento.
-   -- También definimos si el microcontrolador trabaja en modo manual o automático.
+    --CONTROLADOR DE ENTRADAS Y SALIDAS: En esta parte recibimos el estado de los switches y controlamos, las luces y el ventilador, según el modo de funcionamiento.
+   -- También definiriamos si el microcontrolador trabaja en modo manual o automático.
    
 
     U_IO : entity work.IO_Controller
@@ -260,26 +258,26 @@ begin
 
         immediate_value := (others => '0');
 		  
-		  -- Se toma el valor que viene en los dos ultimos bits de la instruccion
+		  -- Aqui lo que se hace es que toma el valor que viene en los dos ultimos bits de la instruccion
 
         immediate_value(1 downto 0) :=
             ir_instruction(1 downto 0);
 
         if select_imm = '1' then
 		  
-		  -- Se escoge el valor que viene directamente en la instruccion
+		  -- En esta parte se escoge el valor que viene directamente en la instruccion
 
             register_write_data <= immediate_value;
 
         elsif ir_instruction(7 downto 4) = OP_LOAD then
 		  
-		  -- Se escoge el dato que se acaba de leer de la memoria RAM
+		  -- Y aqui tambien escoge el dato que se acaba de leer de la memoria RAM
 
             register_write_data <= ram_read_data;
 
         else
 		  
-		  -- Si no es ninguno de los casos anteriores, se usa el resultado de la ALU
+		  -- Y en el caso de que no es ninguno de los casos anteriores, se usa el resultado de la ALU
 
             register_write_data <= alu_result;
 
@@ -287,7 +285,7 @@ begin
 
     end process;
 
-     -- TEMPORIZADOR DE CINCO SEGUNDOS: Se encarga de contar el tiempo que debe durar la espera en el modo automatico
+     -- TEMPORIZADOR DE CINCO SEGUNDOS: Esta parte se encarga de contar el tiempo que debe durar la espera en el modo automatico
    
 
     process(CLOCK_50, rst_n)
@@ -295,7 +293,7 @@ begin
 
         if rst_n = '0' then
 		  
-		  -- Cuando se activa el reinicio, el contador vuelve a cero
+		  -- Aqui Cuando se activa el reinicio, el contador vuelve a cero
 
 		
             wait_counter <= (others => '0');
@@ -307,7 +305,7 @@ begin
             if mode_auto = '0' then
 				
 				  
-		  -- Si se cambia al modo manual, se reinicia el temporizador
+		  -- En este lugar si se cambia al modo manual, se reinicia el temporizador
 
                 wait_counter <= (others => '0');
                 wait_started <= '0';
@@ -327,13 +325,13 @@ begin
                     to_unsigned(WAIT_5S_CYCLES-1,
                                 wait_counter'length) then
 										  
-					 -- Avisa cuando ya se cumplieron los cinco segundos
+					 -- Este pedaso avisa cuando ya se cumplieron los cinco segundos
 
                     wait_done <= '1';
 
                 else
 					 
-					   -- Mientras no se cumpla el tiempo, el contador sigue aumentando
+					   -- En esta parte mientras no se cumpla el tiempo, el contador sigue aumentando
 
                     wait_counter <= wait_counter + 1;
                     wait_done <= '0';
@@ -356,7 +354,7 @@ begin
 
 
  
-  -- SALIDAS PARA REVISAR EL FUNCIONAMIENTO: Agregamos estas salidas para poder revisar cómo va funcionando el microcontrolador, observando la posición del programa,
+  -- SALIDAS PARA REVISAR EL FUNCIONAMIENTO: Aqui lo que hicimos fue agregar estas salidas para poder revisar cómo va funcionando el microcontrolador, observando la posición del programa,
 -- la instrucción que se está ejecutando y algunos resultados.
     
 

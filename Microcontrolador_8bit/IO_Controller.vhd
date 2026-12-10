@@ -4,9 +4,7 @@ use work.pkg_system.all;
 
 --10
 
--- En este módulo conectamos las entradas y salidas del microcontrolador, también manejamos la selección entre el modo manual y automático y el control de las luces y el ventilador.
-
-
+-- Aquí conectamos las entradas y salidas que usamos para manejar las luces y el ventilador, ya sea de forma manual o automática.
 
 entity IO_Controller is
     port (
@@ -30,29 +28,29 @@ end entity IO_Controller;
 
 architecture behave of IO_Controller is
 
--- Registro que almacena el valor de las salidas en modo automático
+-- Este seria el registro que almacena el valor de las salidas en modo automático
 
     signal automatic_output : data_t := (others => '0');
 
 begin
 
 
--- Indicar el modo seleccionado
+-- Aqui lo que hacemos es indicarle el modo seleccionado
     mode_auto <= mode_switch;
 
-    -- Actualizar las salidas cuando se escribe en la dirección reservada
+    -- esta parte actualiza las salidas cuando se escribe en la dirección reservada
     process(clk, rst_n)
     begin
 
 	 
-	  -- Reiniciar las salidas cuando rst_n está en cero
+	  -- Reiniciaamos las salidas cuando rst_n está en cero
         if rst_n = '0' then
 
             automatic_output <= (others => '0');
 
         elsif rising_edge(clk) then
 		  
-		   -- Guardar el dato si la escritura corresponde al puerto de salida
+		   -- Guardardamos el dato si la escritura corresponde al puerto de salida
 
             if io_write_enable = '1' and
                io_address = IO_OUTPUT_ADDR then
@@ -65,11 +63,11 @@ begin
 
     end process;
 
-      -- Seleccionar el control de iluminación según el modo
+      -- Esto selecciona el control de iluminación según el modo
     light_out <= light_switch when mode_switch = '0'
                  else automatic_output(0);
 
-        -- Seleccionar el control del ventilador según el modo
+        --Y esta selecciona el control del ventilador según el modo
     fan_out <= fan_switch when mode_switch = '0'
                else automatic_output(1);
 

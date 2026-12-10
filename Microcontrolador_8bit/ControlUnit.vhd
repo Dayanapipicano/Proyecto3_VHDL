@@ -3,10 +3,8 @@ use ieee.std_logic_1164.all;
 use work.pkg_system.all;
 
 --6
- -- Aquí controlamos las instrucciones que va ejecutando el microcontrolador y las señales que necesita cada parte para funcionar.Para eso usamos una máquina de estados.
-
--- Partimos del código de ejemplo y le agregamos los estados para manejar las instrucciones LDI y WAIT, además del manejo de los modos manual y automático y la conexión con el temporizador.
-
+-- Fuimos mirando el código que nos dieron y le agregamos algunas cosas que necesitábamos para nuestro proyecto,
+-- como el modo manual, el automático y la espera de cinco segundos.
 entity ControlUnit is
     port (
         clk       : in  std_logic;
@@ -35,32 +33,32 @@ end entity ControlUnit;
 architecture behave of ControlUnit is
 
 
--- Estados de operación de la unidad de control
+-- Estos serian los estados de operación de la unidad de control
     type state_t is (
-    S_MANUAL,      -- Dejar que los interruptores controlen las salidas
-    S_FETCH,       -- Buscar la instrucción que sigue en la memoria
-    S_DECODE,      -- Revisar qué instrucción llegó y qué se debe hacer
-    S_EXEC_ALU,    -- Realizar la operación indicada en la ALU
-    S_EXEC_LDI,    -- Guardar un valor directamente en el registro
-    S_EXEC_LOAD,   -- Leer un dato de la memoria y guardarlo en un registro
-    S_EXEC_STORE,  -- Enviar el dato de un registro a la memoria
-    S_EXEC_WAIT,   -- Esperar los cinco segundos del temporizador
-    S_EXEC_JUMP,   -- Regresar o cambiar a la dirección indicada del programa
-    S_EXEC_NOP     -- Pasar a la siguiente instrucción sin hacer cambios
+    S_MANUAL,      -- Deja que los interruptores controlen las salidas
+    S_FETCH,       -- Busca la instrucción que sigue en la memoria
+    S_DECODE,      -- Revisa qué instrucción llegó y qué se debe hacer
+    S_EXEC_ALU,    -- Realiza la operación indicada en la ALU
+    S_EXEC_LDI,    -- Guarda un valor directamente en el registro
+    S_EXEC_LOAD,   -- Lee un dato de la memoria y guardarlo en un registro
+    S_EXEC_STORE,  -- Envia el dato de un registro a la memoria
+    S_EXEC_WAIT,   -- Espera los cinco segundos del temporizador
+    S_EXEC_JUMP,   -- Regresa o cambia a la dirección indicada del programa
+    S_EXEC_NOP     -- Pasa a la siguiente instrucción sin hacer cambios
    );
 
 	 
-	  -- Registros que almacenan el estado actual y el siguiente
+	  -- Estos serian los registros que almacenan el estado actual y el siguiente
     signal current_state : state_t;
     signal next_state    : state_t;
 
 begin
 
-     -- Actualizar el estado de la máquina en cada flanco de reloj
+     -- Estos Actualizan el estado de la máquina en cada flanco de reloj
     process(clk, rst_n)
     begin
        
-		  -- Iniciar en modo manual cuando se activa el reset
+		  -- Inicia en modo manual cuando se activa el reset
         if rst_n = '0' then
             current_state <= S_MANUAL;
 
@@ -75,7 +73,7 @@ begin
     process(current_state, mode_auto, opcode, wait_done)
     begin
 
-        -- Valores iniciales de las señales de control
+        -- Tomamos los valores iniciales de las señales de control
         pc_enable  <= '0';
         pc_inc     <= '0';
         pc_load    <= '0';
@@ -94,7 +92,7 @@ begin
 
         case current_state is
 		  
-		  -- Esperar mientras el sistema esté en modo manual
+		  -- Espera mientras el sistema esté en modo manual
 
             when S_MANUAL =>
 
@@ -102,7 +100,7 @@ begin
                     next_state <= S_FETCH;
                 end if;
 					 
-			-- Obtener la siguiente instrucción de la memoria ROM
+			-- Obtenemos la siguiente instrucción de la memoria ROM
 
             when S_FETCH =>
 
@@ -120,7 +118,7 @@ begin
 
                 end if;
 					 
-			-- Revisar qué operación nos indica el código de la instrucción.
+			-- Aqui miramos qué operación nos indica el código de la instrucción.
 
             when S_DECODE =>
 
@@ -131,7 +129,7 @@ begin
 
                 else
 					 
-					  -- Seleccionar el estado de ejecución según el opcode
+					  -- En esta parte seleccionamos el estado de ejecución según el opcode
 
                     case opcode is
 
@@ -161,7 +159,7 @@ begin
 
                 end if;
 					 
-					    -- Cargar un valor inmediato en un registro
+					    -- Se carga el valor inmediato en un registro
 
             when S_EXEC_LDI =>
 
@@ -178,7 +176,7 @@ begin
 
                 end if;
 					 
-					 -- -- Hacer la operación matemática o lógica que corresponda en la ALU.
+					 -- -- Aqui se hace la operación matemática  que corresponda en la ALU.
 
             when S_EXEC_ALU =>
 
@@ -191,30 +189,30 @@ begin
 
                     reg_we <= '1';
 						  
-						    -- Seleccionar la operación que realizará la ALU
+						    -- En esta parte seleccionamos la operación que realizará la ALU
 
                     case opcode is
 
                         when OP_ADD =>
-                            alu_sel <= "000"; -- Seleccionar suma (A + B)
+                            alu_sel <= "000"; -- Selecciona suma (A + B)
 
                         when OP_SUB =>
-                            alu_sel <= "001";  -- Seleccionar resta (A - B)
+                            alu_sel <= "001";  -- Selecciona resta (A - B)
 
                         when OP_AND =>
-                            alu_sel <= "010";  -- Seleccionar operación AND entre A y B
+                            alu_sel <= "010";  -- Selecciona operación AND entre A y B
 
                         when OP_OR =>
-                            alu_sel <= "011";  -- Seleccionar operación OR entre A y B
+                            alu_sel <= "011";  -- Selecciona operación OR entre A y B
 
                         when OP_XOR =>
-                            alu_sel <= "100"; -- Seleccionar operación XOR entre A y B
+                            alu_sel <= "100"; -- Selecciona operación XOR entre A y B
 
                         when OP_NOT =>
-                            alu_sel <= "101";  -- Seleccionar complemento lógico de A
+                            alu_sel <= "101";  -- Selecciona complemento lógico de A
 
                         when others =>
-                            alu_sel <= "000"; -- Seleccionar suma como valor por defecto
+                            alu_sel <= "000"; -- Selecciona suma como valor por defecto
 									 
 									 
 			
@@ -241,7 +239,7 @@ begin
                 end if;
 
 					 
-			    -- Escribir el contenido de un registro en la memoria o salida
+			    -- En este caso Escribimos el contenido de un registro en la memoria o salida
             when S_EXEC_STORE =>
 
                 cpu_active <= '1';
@@ -255,7 +253,7 @@ begin
 
                 end if;
 					 
-				 -- Iniciar y esperar la finalización del temporizador
+				 -- Aqui Inicia y espera la finalización del temporizador
 
             when S_EXEC_WAIT =>
 
@@ -274,7 +272,7 @@ begin
 
                 end if;
 					 
-					  -- activar la carga del contador de programa para realizar el salto y continuar con la instrucción de la nueva dirección.
+					  -- En esta parte activamos la carga del contador de programa para realizar el salto y continuar con la instrucción de la nueva dirección.
 
             when S_EXEC_JUMP =>
 
@@ -291,7 +289,7 @@ begin
 
                 end if;
 					 
-				 -- Continuar con la siguiente instrucción sin realizar una operación
+				 -- Luego Continua con la siguiente instrucción sin realizar una operación
 
             when S_EXEC_NOP =>
 

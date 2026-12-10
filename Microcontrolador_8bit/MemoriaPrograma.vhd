@@ -4,11 +4,10 @@ use ieee.numeric_std.all;
 use work.pkg_system.all;
 
 --4
--- Memoria ROM de 16 posiciones por 8 bits.
--- Basada en el código de ejemplo compartido.Se modificaron las instrucciones almacenadas para implementar el control automático de luces y ventilador
--- también se ajustó el ancho de la dirección a 4 bits.
+-- Esta memoria ROM guarda las instrucciones que va siguiendo
+-- nuestro microcontrolador.
 
----- Esta memoria guarda las instrucciones que debe seguir el microcontrolador
+-- Tomamos el código de ejemplo y cambiamos las instrucciones para que las luces y el ventilador funcionaran automáticamente. También la dejamos con 16 espacios para guardar las instrucciones.
 entity MemoriaPrograma is
     port (
         address  : in  rom_addr_t;
@@ -19,7 +18,7 @@ end entity MemoriaPrograma;
 architecture behave of MemoriaPrograma is
 
 
- -- Se crea un espacio para guardar las 16 instrucciones del programa
+ -- Aqui lo que se hace es crear un espacio para guardar las 16 instrucciones del programa
     type rom_array_t is array (0 to ROM_DEPTH-1) of data_t;
 
 	 
@@ -38,7 +37,7 @@ architecture behave of MemoriaPrograma is
         5 => x"A0", -- Espera cinco segundos
 
 
-        -- Vuelve al inicio para repetir el proceso
+        -- Aqui volvemos al inicio para repetir el proceso
         6 => x"B0", -- Regresa a la primera instruccion
 
         -- Las posiciones que no se utilizan quedan en cero

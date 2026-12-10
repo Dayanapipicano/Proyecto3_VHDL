@@ -4,11 +4,9 @@ use ieee.numeric_std.all;
 use work.pkg_system.all;
 
 --8
- -- En este módulo realizamos operaciones matemáticas y lógicas
--- entre dos datos de 8 bits, según la operación que necesitemos ejecutar.
+ -- Aquí hacemos las operaciones entre los datos que necesita nuestro microcontrolador.
 
-
---  Basada en el código de ejemplo compartido, se adaptaron los tipos de datos y la estructura interna al diseño del microcontrolador.
+-- Miramos el código de ejemplo y le fuimos cambiando algunas cosas para que nos sirviera en el proyecto.
 entity ALU is
     port (
         A       : in  data_t;
@@ -24,16 +22,16 @@ end entity ALU;
 architecture behave of ALU is
 
 
--- Resultado interno de 8 bits
+-- Este seria el resultado interno de 8 bits
     signal res : unsigned(7 downto 0);
 
 begin
 
 
-  -- Proceso que realiza las operaciones de la ALU
+  -- Aqui seria el proceso que realiza las operaciones de la ALU
     process(A, B, ALU_Sel)
 	 
-	 -- Variables para trabajar con los datos como números sin signo
+	 -- Estas son las variables para trabajar con los datos como números sin signo
 
         variable a_unsigned : unsigned(7 downto 0);
         variable b_unsigned : unsigned(7 downto 0);
@@ -46,11 +44,11 @@ begin
         a_unsigned := unsigned(A);
         b_unsigned := unsigned(B);
 		  
-		    -- Inicializar el resultado
+		    -- Iniciamos el resultado
 
         temp := (others => '0');
 		  
-		     -- Seleccionar la operación que se va a realizar
+		     -- esta parte nos permite seleccionar la operación que se va a realizar
 
         case ALU_Sel is
 
@@ -77,18 +75,18 @@ begin
 
         end case;
 		  
-		  -- Guardar el resultado de la operación
+		  -- Guarda el resultado de la operación
 
         res <= temp;
 
     end process;
 
 	 
-	    -- Entregar el resultado de la ALU
+	    -- Entrega el resultado de la ALU
     Result <= std_logic_vector(res);
 
 	 
-	  -- Activar Zero cuando el resultado sea cero
+	  -- Activa Zero cuando el resultado sea cero
     Zero <= '1' when res = 0 else '0';
 
 end architecture behave;

@@ -3,11 +3,10 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use work.pkg_system.all;
 
+--4
 -- Memoria ROM de 16 posiciones por 8 bits.
--- Basada en el código de ejemplo compartido.
--- Se modificaron las instrucciones almacenadas para implementar
--- el control automático de luces y ventilador.
--- También se ajustó el ancho de la dirección a 4 bits.
+-- Basada en el código de ejemplo compartido.Se modificaron las instrucciones almacenadas para implementar el control automático de luces y ventilador
+-- también se ajustó el ancho de la dirección a 4 bits.
 
 ---- Esta memoria guarda las instrucciones que debe seguir el microcontrolador
 entity MemoriaPrograma is
@@ -49,8 +48,7 @@ architecture behave of MemoriaPrograma is
 begin
 
 
-     -- Busca la instruccion que corresponde a la direccion recibida
-    -- Convierte la direccion en un numero para poder consultar la memoria
+     --Revisamos la dirección que llega para encontrar la instrucción correspondiente en la memoria, convirtiéndola a un número que podamos utilizar para acceder a esa posición.
     data_out <= ROM_CONTENT(to_integer(unsigned(address)));
 
 end architecture behave;

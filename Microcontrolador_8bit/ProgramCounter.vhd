@@ -3,13 +3,10 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use work.pkg_system.all;
 
-
+--3
 -- Contador de 4 bits para direccionar las instrucciones de la ROM.
--- Basado en el código de ejemplo compartido.
---  Se redujo el ancho de 8 a 4 bits para trabajar con las
--- 16 posiciones de nuestra memoria ROM.
--- Se agregó la señal pc_enable y se adaptaron los tipos de
--- datos al paquete pkg_system.
+-- Basado en el código de ejemplo compartido. Se redujo el ancho de 8 a 4 bits para trabajar con las 16 posiciones de nuestra memoria ROM.
+-- Se agregó la señal pc_enable y se adaptaron los tipos de datos al paquete pkg_system.
 entity ProgramCounter is
     port (
         clk       : in  std_logic;

@@ -3,7 +3,7 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use work.pkg_system.all;
 
--- Este es el modulo principal donde se conectan todas las partes del microcontrolador
+-- En este módulo reunimos y conectamos todos los componentes que fuimos creando para el microcontrolador.
 
 entity Microcontrolador_8bit is
     port (
@@ -84,8 +84,7 @@ architecture structural of Microcontrolador_8bit is
 begin
 
    
-     -- Se obtiene de la instruccion la operacion que se debe realizar
-    -- y los registros que se van a utilizar
+    -- De la instrucción que leemos, sacamos qué operación vamos a realizar y cuáles registros necesitamos para ejecutarla.
   
 
     opcode <= ir_instruction(7 downto 4);
@@ -99,8 +98,7 @@ begin
 
 
 
-    -- 1. CONTADOR DE PROGRAMA
-    -- Lleva la posicion de la instruccion que se esta leyendo del programa
+    -- CONTADOR DE PROGRAMA: Con este contador llevamos el control de la posición de la instrucción que se va leyendo de la memoria del programa.
  
 
     U_PC : entity work.ProgramCounter
@@ -117,9 +115,7 @@ begin
 
 
     
-     -- 2. MEMORIA DE PROGRAMA (ROM)
-    -- Aqui esta guardado el programa que debe seguir el microcontrolador
-    -- Entrega la instruccion que corresponde a la posicion actual
+     -- MEMORIA DE PROGRAMA: Aqui esta guardado el programa que debe seguir el microcontrolador, Entrega la instruccion que corresponde a la posicion actual
   
 
     U_ROM : entity work.MemoriaPrograma
@@ -130,8 +126,7 @@ begin
         );
 
 
-   -- 3. REGISTRO DE INSTRUCCION
-    -- Guarda la instruccion que se acaba de leer para poder trabajar con ella
+   -- REGISTRO DE INSTRUCCION: Guarda la instruccion que se acaba de leer para poder trabajar con ella
   
 
     U_IR : entity work.Registro8Bit
@@ -146,9 +141,7 @@ begin
 
 
    
-    -- 4. UNIDAD DE CONTROL
-    -- Se encarga de organizar el funcionamiento del microcontrolador
-    -- y de indicarles a los demas modulos que deben hacer
+    -- UNIDAD DE CONTROL: Se encarga de organizar el funcionamiento del microcontrolador y de indicarles a los demas modulos que deben hacer
    
 
     U_CONTROL : entity work.ControlUnit
@@ -177,9 +170,7 @@ begin
 
 
   
-     -- 5. BANCO DE REGISTROS
-    -- Guarda los datos que necesita el microcontrolador para realizar las operaciones
-    -- Tambien permite consultar dos datos cuando se necesitan
+     --BANCO DE REGISTROS: Guarda los datos que necesita el microcontrolador para realizar las operaciones y tambien permite consultar los datos cuando se necesitan
   
 
     U_REGISTERS : entity work.BancoRegistros
@@ -201,9 +192,7 @@ begin
 
 
    
-     -- 6. ALU
-    -- Es la parte encargada de realizar las operaciones matematicas y logicas
-    -- utilizando los datos que vienen del banco de registros
+     --  ALU: Es la parte encargada de realizar las operaciones matematicas y logicas, utilizando los datos que vienen del banco de registros
   
 
     U_ALU : entity work.ALU
@@ -217,9 +206,8 @@ begin
         );
 
 
-   -- 7. MEMORIA DE DATOS (RAM)
-    -- Se utiliza para guardar datos y despues poder consultarlos
-    -- La direccion se toma del segundo registro
+   -- MEMORIA DE DATOS: Se utiliza para guardar datos y despues poder consultarlos y La direccion se toma del segundo registro
+	
     data_address <= reg_b_data;
 
     U_RAM : entity work.MemoriaDatos
@@ -234,9 +222,8 @@ begin
 
 
   
-    -- 8. CONTROLADOR DE ENTRADAS Y SALIDAS
-    -- Recibe la informacion de los switches y controla las luces y el ventilador
-    -- Tambien permite saber si el microcontrolador esta en modo manual o automatico
+    --CONTROLADOR DE ENTRADAS Y SALIDAS: En este módulo recibimos el estado de los switches y controlamos, las luces y el ventilador, según el modo de funcionamiento.
+   -- También definimos si el microcontrolador trabaja en modo manual o automático.
    
 
     U_IO : entity work.IO_Controller
@@ -261,8 +248,7 @@ begin
 
 
     
-    -- 9. SELECCION DEL DATO QUE SE VA A GUARDAR
-    -- Dependiendo de la instruccion, se escoge si se guarda un valor directo,
+    -- SELECCION DEL DATO QUE SE VA A GUARDAR: Dependiendo de la instruccion, se escoge si se guarda un valor directo,
     -- un dato que viene de la RAM o el resultado de la ALU
     
 
@@ -301,8 +287,7 @@ begin
 
     end process;
 
-     -- 10. TEMPORIZADOR DE CINCO SEGUNDOS
-    -- Se encarga de contar el tiempo que debe durar la espera en el modo automatico
+     -- TEMPORIZADOR DE CINCO SEGUNDOS: Se encarga de contar el tiempo que debe durar la espera en el modo automatico
    
 
     process(CLOCK_50, rst_n)
@@ -371,9 +356,8 @@ begin
 
 
  
-  -- SALIDAS PARA REVISAR EL FUNCIONAMIENTO
-    -- Permiten observar la posicion del programa, la instruccion actual
-    -- y algunos resultados de las operaciones
+  -- SALIDAS PARA REVISAR EL FUNCIONAMIENTO: Agregamos estas salidas para poder revisar cómo va funcionando el microcontrolador, observando la posición del programa,
+-- la instrucción que se está ejecutando y algunos resultados.
     
 
     debug_pc      <= program_address;

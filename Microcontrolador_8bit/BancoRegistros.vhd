@@ -4,13 +4,10 @@ use ieee.numeric_std.all;
 use work.pkg_system.all;
 
 
+--7
+ --Creamos un banco de cuatro registros de 8 bits para guardar datos. Desde aquí podemos leer dos registros al mismo tiempo cuando los necesitamos.
 
- --  Banco de 4 registros de 8 bits.
--- Permite almacenar datos y leer dos registros simultáneamente.
-
--- Basado en el código de ejemplo compartido.
--- Se adaptaron los tipos de datos al paquete pkg_system y se
--- modificaron los valores iniciales de los registros.
+-- Basado en el código de ejemplo compartido, se adaptaron los tipos de datos al paquete pkg_system y se modificaron los valores iniciales de los registros.
 entity BancoRegistros is
     port (
         clk       : in  std_logic;
@@ -49,6 +46,9 @@ begin
 	 
         -- Valores iniciales de los registros
         if rst_n = '0' then
+		  
+		      --bit 0 luz
+				--bit 1 ventilador
 
             regs(0) <= x"00"; -- R0 inicia en cero
             regs(1) <= x"F0"; -- R1 almacena la dirección del puerto de salida

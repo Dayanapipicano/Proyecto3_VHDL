@@ -2,14 +2,10 @@ library ieee;
 use ieee.std_logic_1164.all;
 use work.pkg_system.all;
 
+--6
+ -- Aquí controlamos las instrucciones que va ejecutando el microcontrolador y las señales que necesita cada parte para funcionar.Para eso usamos una máquina de estados.
 
--- Unidad de control del microcontrolador.
--- Implementa una máquina de estados que controla la ejecución
--- de las instrucciones y genera las señales de control.
-
--- Basada en el código de ejemplo, Se agregaron los estados para LDI y WAIT, el control de los
--- modos manual y automático, y las señales necesarias para
--- integrar el temporizador y los módulos del sistema.
+-- Partimos del código de ejemplo y le agregamos los estados para manejar las instrucciones LDI y WAIT, además del manejo de los modos manual y automático y la conexión con el temporizador.
 
 entity ControlUnit is
     port (
@@ -41,17 +37,17 @@ architecture behave of ControlUnit is
 
 -- Estados de operación de la unidad de control
     type state_t is (
-        S_MANUAL,      -- Mantener el control de las salidas mediante los interruptores
-        S_FETCH,       -- Leer la instrucción correspondiente a la dirección actual de la ROM
-        S_DECODE,      -- Identificar el opcode de la instrucción y determinar su ejecución
-        S_EXEC_ALU,    -- Configurar la ALU según la operación aritmética o lógica indicada
-        S_EXEC_LDI,    -- Cargar un valor inmediato en el registro seleccionado
-        S_EXEC_LOAD,   -- Leer un dato de la RAM y almacenarlo en el registro seleccionado
-        S_EXEC_STORE,  -- Escribir el dato de un registro en la dirección de memoria indicada
-        S_EXEC_WAIT,   -- Activar el temporizador y esperar a que finalice el tiempo establecido
-        S_EXEC_JUMP,   -- Cargar en el contador de programa la dirección indicada para el salto
-        S_EXEC_NOP     -- Avanzar a la siguiente instrucción sin modificar datos
-    );
+    S_MANUAL,      -- Dejar que los interruptores controlen las salidas
+    S_FETCH,       -- Buscar la instrucción que sigue en la memoria
+    S_DECODE,      -- Revisar qué instrucción llegó y qué se debe hacer
+    S_EXEC_ALU,    -- Realizar la operación indicada en la ALU
+    S_EXEC_LDI,    -- Guardar un valor directamente en el registro
+    S_EXEC_LOAD,   -- Leer un dato de la memoria y guardarlo en un registro
+    S_EXEC_STORE,  -- Enviar el dato de un registro a la memoria
+    S_EXEC_WAIT,   -- Esperar los cinco segundos del temporizador
+    S_EXEC_JUMP,   -- Regresar o cambiar a la dirección indicada del programa
+    S_EXEC_NOP     -- Pasar a la siguiente instrucción sin hacer cambios
+   );
 
 	 
 	  -- Registros que almacenan el estado actual y el siguiente
@@ -75,7 +71,7 @@ begin
 
     end process;
 
-    -- Determinar las transiciones entre estados y generar las señales
+    --Aquí definimos cómo pasa el microcontrolador de un estado a otro y qué señales se activan en cada caso.
     process(current_state, mode_auto, opcode, wait_done)
     begin
 
@@ -124,7 +120,7 @@ begin
 
                 end if;
 					 
-			-- Identificar la operación indicada por el código de instrucción
+			-- Revisar qué operación nos indica el código de la instrucción.
 
             when S_DECODE =>
 
@@ -182,7 +178,7 @@ begin
 
                 end if;
 					 
-					 -- Ejecutar una operación aritmética o lógica en la ALU
+					 -- -- Hacer la operación matemática o lógica que corresponda en la ALU.
 
             when S_EXEC_ALU =>
 
@@ -278,7 +274,7 @@ begin
 
                 end if;
 					 
-					  -- Cargar en el contador de programa la dirección del salto
+					  -- activar la carga del contador de programa para realizar el salto y continuar con la instrucción de la nueva dirección.
 
             when S_EXEC_JUMP =>
 

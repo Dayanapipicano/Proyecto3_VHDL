@@ -2,9 +2,11 @@ library ieee;
 use ieee.std_logic_1164.all;
 use work.pkg_system.all;
 
---Controlador de entradas y salidas del microcontrolador.
--- Permite seleccionar el modo manual o automático y controlar
--- las salidas de iluminación y ventilación.
+--10
+
+-- En este módulo conectamos las entradas y salidas del microcontrolador, también manejamos la selección entre el modo manual y automático y el control de las luces y el ventilador.
+
+
 
 entity IO_Controller is
     port (

@@ -3,15 +3,12 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use work.pkg_system.all;
 
+--8
+ -- En este módulo realizamos operaciones matemáticas y lógicas
+-- entre dos datos de 8 bits, según la operación que necesitemos ejecutar.
 
- -- Unidad Aritmético-Lógica de 8 bits.
---   Realiza operaciones matemáticas y lógicas entre dos datos
---  según la operación seleccionada.
 
-
---  Basada en el código de ejemplo compartido.
---  Se adaptaron los tipos de datos y la estructura interna
---  al diseño del microcontrolador.
+--  Basada en el código de ejemplo compartido, se adaptaron los tipos de datos y la estructura interna al diseño del microcontrolador.
 entity ALU is
     port (
         A       : in  data_t;
@@ -45,7 +42,7 @@ begin
     begin
 
 	 
-	 -- Convertir las entradas a formato unsigned
+	--Preparamos los datos de entrada como números sin signo para poder realizar las operaciones matemáticas.
         a_unsigned := unsigned(A);
         b_unsigned := unsigned(B);
 		  
@@ -74,12 +71,6 @@ begin
 
             when "101" =>
                 temp := not a_unsigned; -- Invierte los bits de A
-
-            when "110" =>
-                temp := a_unsigned + 1; -- Incrementa A en uno
-
-            when "111" =>
-                temp := a_unsigned - 1; -- Decrementa A en uno
 
             when others =>
                 temp := (others => '0'); -- Resultado en cero

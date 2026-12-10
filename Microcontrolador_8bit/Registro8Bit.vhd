@@ -2,18 +2,14 @@ library ieee;
 use ieee.std_logic_1164.all;
 use work.pkg_system.all;
 
---Registro de 8 bits con carga habilitada y reset asíncrono.
--- Almacena temporalmente un dato durante la ejecución
--- del microcontrolador.
+--5
+--Usamos este registro para guardar temporalmente un dato de 8 bits mientras se ejecutan las instrucciones del microcontrolador.
 
--- Basado en el código de ejemplo compartido por el profesor.
--- Se adaptaron los tipos de datos al paquete pkg_system y se
--- cambió el nombre de la señal interna para identificar
--- el registro de instrucciones.
+-- Basado en el código de ejemplo compartido. Se adaptaron los tipos de datos al paquete pkg_system y se cambió el nombre de la señal interna para identificar el registro de instrucciones.
 entity Registro8Bit is
     port (
         clk      : in  std_logic;
-        rst_n    : in  std_logic;
+        rst_n    : in  std_logic; --BUTTON[0]
         load_en  : in  std_logic;
 
         data_in  : in  data_t;

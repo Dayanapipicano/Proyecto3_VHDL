@@ -2,20 +2,18 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
-
+--1
 -- En este paquete se guardan los valores y nombres que utilizan los demas archivos
 package pkg_system is
 
     -- Define que los datos que vamos a manejar tienen 8 bits
     constant DATA_WIDTH : positive := 8;
 
-    -- Define el tamaño de la memoria donde esta guardado el programa
-    -- Tiene 16 espacios para guardar instrucciones
+    -- Define el tamaño de la memoria donde esta guardado el programa, tiene 16 espacios para guardar instrucciones
     constant ROM_ADDR_WIDTH : positive := 4;
     constant ROM_DEPTH      : positive := 16;
 
-    -- Define el tamaño de la memoria donde se guardan los datos
-    -- Tiene 256 espacios disponibles
+    -- Define el tamaño de la memoria donde se guardan los datos, tiene 256 espacios disponibles
     constant RAM_ADDR_WIDTH : positive := 8;
     constant RAM_DEPTH      : positive := 256;
 
@@ -26,9 +24,9 @@ package pkg_system is
     subtype opcode_t is std_logic_vector(3 downto 0);
     subtype reg_sel_t is std_logic_vector(1 downto 0);
 
-    -- Códigos de operación (ISA)
-	  -- Estos son los codigos que identifican cada instruccion del programa
-    -- Cada codigo indica que operacion debe realizar el microcontrolador
+  
+	  -- Estos son los codigos que identifican cada instruccion del programa, Cada codigo indica que operacion debe realizar el microcontrolador
+	  
     constant OP_NOP   : opcode_t := "0000"; -- No realiza ninguna operacion
     constant OP_LDI   : opcode_t := "0001"; -- Guarda un valor directamente en un registro
     constant OP_ADD   : opcode_t := "0010";  -- Suma dos valores
@@ -46,8 +44,7 @@ package pkg_system is
     constant IO_OUTPUT_ADDR : ram_addr_t := x"F0";
 
     
-	 -- Cantidad de pulsos que se deben contar para completar cinco segundos
-    -- Se calcula teniendo en cuenta que el reloj trabaja a 50 MHz
+	 --Calculamos cuántos pulsos del reloj necesitamos contar para completar los cinco segundos, teniendo en cuenta que la frecuencia del reloj es de 50 MHz.
     constant WAIT_5S_CYCLES : natural := 250000000;
 
 end package pkg_system;

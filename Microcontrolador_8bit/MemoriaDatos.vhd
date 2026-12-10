@@ -3,11 +3,9 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use work.pkg_system.all;
 
-
+--9
 --Memoria RAM de 256 posiciones por 8 bits.
--- Basada en el código de ejemplo compartido.
--- Se amplió la memoria de 16 a 256 posiciones y se adaptaron
--- los tipos de datos y señales al paquete pkg_system.
+-- Basada en el código de ejemplo compartido. Se amplió la memoria de 16 a 256 posiciones y se adaptaron los tipos de datos y señales al paquete pkg_system.
 entity MemoriaDatos is
     port (
         clk      : in  std_logic;
@@ -32,7 +30,7 @@ architecture behave of MemoriaDatos is
 begin
 
 
-    -- Proceso de escritura sincronizado con el reloj
+     --En este proceso hacemos que la escritura se realice siguiendo los pulsos del reloj.
     process(clk)
     begin
         if rising_edge(clk) then
